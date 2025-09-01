@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add to Cart</title>
+    <style>
+        /* Basic styling for the body and text */
+        body {
+            font-family: Arial, sans-serif;
+        }
+        /* Styling for the cart container to use flexbox for layout */
+        .cart {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        /* Styling for the cart items section */
+        .cart-items {
+            flex: 2;
+            border: 1px solid #ccc;
+            padding: 20px;
+        }
+        /* Styling for the cart summary section */
+        .cart-summary {
+            flex: 1;
+            border: 1px solid #ccc;
+            padding: 20px;
+        }
+        /* Styling for the table inside the cart items section */
+        .cart-items table {
+            width: 100%;
+        }
+        /* Styling for table headers and cells */
+        .cart-items table th, .cart-items table td {
+            padding: 10px;
+            text-align: left;
+        }
+        /* Styling for the checkout button */
+        .checkout {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 20px 2px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="cart">
+    <!-- Section to display items in the cart -->
+    <div class="cart-items">
+        <h2>Your Cart</h2>
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+            </tr>
+            <!-- Loop through each item in the orderItems array and display in the table -->
+            <% orderItems.forEach(item => { %>
+                <tr>
+                    <td><%= item.product_name %></td>
+                    <td>$<%= item.unit_price.toFixed(2) %></td>
+                    <td><%= item.quantity %></td>
+                    <td>$<%= (item.unit_price * item.quantity).toFixed(2) %></td>
+                </tr>
+            <% }); %>
+        </table>
+    </div>
+    <!-- Section to display the order summary -->
+    <div class="cart-summary">
+        <h2>Order Summary</h2>
+        <!-- Display the subtotal and assume shipping is free -->
+        <p>Subtotal: $<%= cartTotal.toFixed(2) %></p>
+        <p>Shipping: Free</p>
+        <!-- Checkout button -->
+        <a href="#" class="checkout">CHECKOUT</a>
+    </div>
+</div>
+
+</body>
+</html>

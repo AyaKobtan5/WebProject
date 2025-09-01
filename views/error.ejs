@@ -1,0 +1,58 @@
+<!DOCTYPE html> 
+<!-- 
+    This is the custom error page template.
+    It dynamically displays error messages passed from the server-side.
+    The page styles the error message and centers it on the screen with a background.
+-->
+<html lang="en">
+<head>
+    <!-- Meta tags for character set and viewport -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Page title -->
+    <title>Error</title>
+    <!-- External stylesheet -->
+    <link rel="stylesheet" href="/styles.css"> 
+    <!-- Internal styles for background and container -->
+    <style>
+        body { 
+            /* Background image and layout settings */
+            background-image: url('/background.jpg'); 
+            background-size: cover;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            /* Container styles */
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .container h1 {
+            /* Heading styles */
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .container p { 
+            /* Paragraph styles */
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Error message container -->
+    <div class="container">
+        <!-- Heading -->
+        <h1>Error</h1>
+        <!-- Error message dynamically inserted using EJS templating -->
+        <p><%= error %></p> 
+    </div>
+</body>
+</html>

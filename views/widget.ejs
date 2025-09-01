@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Selection</title>
+    <style>
+        /* Widget Styles */
+        .widget-container {
+            /* Your existing styles */
+            background-color: linear-gradient(to bottom, #f7f7f7, #e7e7e7); /* Gradient background */
+            box-shadow: 0 0 10px rgba(0,0,0,0.5); /* Shadow effect */
+            width: 229px; /* Set width */
+            height: 188px; /* Set height */
+            display: flex; /* Use flexbox for alignment */
+            flex-direction: column; /* Stack children vertically */
+            justify-content: space-between; /* Space evenly between children */
+            align-items: center; /* Center items horizontally */
+            cursor: pointer; /* Add cursor pointer on hover */
+            transition: transform 0.3s; /* Smooth transition for hover effect */
+        }
+
+        .widget-container:hover {
+            transform: translateY(-5px); /* Move widget slightly up on hover */
+        }
+
+        .widget-container img {
+            width: 100%; /* Full width for image */
+            height: 140px; /* Set image height */
+            object-fit: cover; /* Maintain aspect ratio */
+        }
+
+        .widget-container .widget-info {
+            width: 100%; /* Full width for widget info */
+            text-align: center; /* Center-align text */
+        }
+
+        .widget-container .widget-info .title {
+            font-weight: bold; /* Bold font for title */
+            font-size: 12px; /* Set font size */
+            margin: 6px 0; /* Add margin */
+        }
+
+        .widget-container .widget-info .price {
+            font-family: 'Bernard MT Condensed', sans-serif; /* Custom font family */
+            font-size: 14px; /* Set font size */
+        }
+    </style>
+</head>
+<body>
+    <% products.forEach(product => { %>
+        <div class="widget-container" onclick="redirectToItemDetails('<%= product.id %>')">
+            <img src="<%= product.imageUrl %>" alt="Widget Image">
+            <div class="widget-info">
+                <div class="title"><%= product.name %></div>
+                <div class="price"><%= product.price %></div>
+            </div>
+        </div>
+    <% }); %>
+
+    <script>
+        function redirectToItemDetails(productId) {
+            window.location.href = '/itemDetails/' + productId; // Assuming this is your item details route
+        }
+    </script>
+</body>
+</html>

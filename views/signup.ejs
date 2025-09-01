@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - MK Electronics</title>
+    <!-- External stylesheet for styling -->
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        /* Internal styles specific to this page */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .signup-container {
+            width: 100%;
+            max-width: 400px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .signup-container h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .signup-form .input-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .signup-form .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .signup-form .input-group input::placeholder {
+            color: #bbb;
+        }
+
+        .signup-form .input-group input:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        .signup-form button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            border: none;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .signup-form button:hover {
+            background: #0056b3;
+        }
+
+        .signup-form p {
+            margin-top: 20px;
+            color: #333;
+        }
+
+        .signup-form p a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .signup-form p a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <!-- Signup form -->
+        <h2>Sign Up</h2>
+        <form class="signup-form" action="/signup" method="post">
+            <!-- Input fields for user details -->
+            <div class="input-group">
+                <input type="text" name="user_first" placeholder="First Name" required>
+            </div>
+            <div class="input-group">
+                <input type="text" name="user_last" placeholder="Last Name" required>
+            </div>
+            <div class="input-group">
+                <input type="email" name="user_email" placeholder="Email" required>
+            </div>
+            <div class="input-group">
+                <input type="text" name="user_phone" placeholder="Phone" required>
+            </div>
+            <div class="input-group">
+                <input type="text" name="user_address" placeholder="Address" required>
+            </div>
+            <div class="input-group">
+                <input type="password" name="user_password" placeholder="Password" required>
+            </div>
+            <!-- Button to submit the form -->
+            <button type="submit">Sign Up</button>
+        </form>
+        <!-- Link to login page if already have an account -->
+        <p>Already have an account? <a href="/login">Login here</a></p>
+    </div>
+</body>
+</html>

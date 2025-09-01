@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Details</title>
+    <style>
+        /* Basic styles for body */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Styles for the container of the item details */
+        .anchor-pane {
+            width: 871px;
+            height: 601px;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Styles for the item image */
+        .image-view {
+            width: 467px;
+            height: 269px;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        /* Styles for the description container */
+        .v-box {
+            width: 844px;
+            margin-bottom: 20px;
+        }
+
+        /* Styles for the description label */
+        .label-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* Styles for the description text */
+        .text-description {
+            font-size: 15px;
+            color: #333333;
+        }
+
+        /* Styles for the horizontal box containing buttons and quantity */
+        .h-box {
+            width: 579px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Styles for the add to cart and purchase buttons */
+        .button-purchase, .button-add-to-cart {
+            background-color: #007bff;
+            color: #ffffff;
+            border: none;
+            padding: 10px 15px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        /* Hover styles for the buttons */
+        .button-purchase:hover, .button-add-to-cart:hover {
+            background-color: #0056b3;
+        }
+
+        /* Styles for the quantity label */
+        .label-quantity {
+            font-style: italic;
+            color: #b9b9b9;
+        }
+
+        /* Styles for the back button */
+        .button-back {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: transparent;
+            border: none;
+            color: #007bff;
+            cursor: pointer;
+        }
+
+        /* Hover styles for the back button */
+        .button-back:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="anchor-pane">
+        <!-- Display the product image -->
+        <img class="image-view" src="<%= product.imageUrl %>" alt="Item Image">
+        <div class="v-box">
+            <!-- Display the description title -->
+            <label class="label-title">Description:</label>
+            <!-- Display the product description -->
+            <p class="text-description"><%= product.description %></p>
+        </div>
+        <div class="h-box">
+            <!-- Hidden input to store product ID for the form -->
+            <form action="/addtocart" method="POST">
+                <input type="hidden" name="productId" value="<%= product.productId %>">
+                <!-- Button to add the product to the cart -->
+                <button type="submit" class="button-add-to-cart">Add To Cart</button>
+            </form>
+            <!-- Display the product quantity -->
+            <label class="label-quantity">Q: <%= product.quantity %></label>
+        </div>
+        <!-- Button to navigate back to the previous page -->
+        <button class="button-back" onclick="redirectToPreviousPage()">&lt;&lt;</button>
+    </div>
+
+    <script>
+        /* Function to navigate back to the previous page */
+        function redirectToPreviousPage() {
+            window.history.back();
+        }
+    </script>
+</body>
+</html>
